@@ -1,686 +1,797 @@
 <!DOCTYPE html>
-<html lang="ka" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siam Odyssey — ტაილანდური მასაჟისა და სპას სტუდია</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cormorant Garamond, Noto Sans Georgian, Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siam Odyssey Thai Massage and Spa — Tbilisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #1d0e2f;
+      --bg-panel: #2b1445;
+      --bg-hero: #0f2621;
+      --gold: #e6c675;
+      --gold-dark: #c9a752;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+      --text-main: #f7f4ef;
+      --text-muted: #d2c8dc;
+      --border-soft: rgba(230, 198, 117, 0.28);
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#FAF8F5',
-                        forest: '#23382E',
-                        'forest-light': '#2E4A3D',
-                        sage: '#E8EDE9',
-                        gold: '#B89352',
-                        'gold-hover': '#A37F42',
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', '"Noto Sans Georgian"', 'serif'],
-                        sans: ['"Noto Sans Georgian"', '"Plus Jakarta Sans"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FAF8F5;
-            color: #23382E;
-            font-family: 'Noto Sans Georgian', 'Plus Jakarta Sans', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Subtle organic hero backdrop */
-        .hero-bg {
-            background: radial-gradient(circle at 20% 25%, rgba(184, 147, 82, 0.14) 0%, transparent 45%),
-                        radial-gradient(circle at 80% 75%, rgba(35, 56, 46, 0.12) 0%, transparent 50%),
-                        linear-gradient(160deg, #23382E 0%, #192922 60%, #2C3E35 100%);
-        }
-        /* Smooth fade animation for modal */
-        @keyframes modalIn {
-            from { opacity: 0; transform: scale(0.95) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .animate-modal {
-            animation: modalIn 0.25s ease-out forwards;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #FAF8F5; }
-        ::-webkit-scrollbar-thumb { background: #B89352; border-radius: 9999px; }
-    </style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Georgian', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', 'Noto Sans Georgian', serif;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: rgba(15, 38, 33, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-mini {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    .lang-switch {
+      display: flex;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #1b1026;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top, rgba(31, 79, 68, 0.85), rgba(15, 38, 33, 0.96)),
+                  linear-gradient(180deg, #0d211c 0%, #1d0e2f 100%);
+      padding: 46px 20px 54px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .gold-line {
+      width: 68px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 20px;
+      border-radius: 2px;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: #e9e4dc;
+      margin-bottom: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-meta {
+      color: #d8d4ce;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta a {
+      color: #ffffff;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--gold);
+      padding-bottom: 2px;
+    }
+
+    .hero-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1c1028;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #0b2414;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Info Strip */
+    .info-section {
+      background: var(--bg-panel);
+      padding: 36px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .info-card {
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .info-label {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .info-value, .info-value a {
+      color: #ffffff;
+      font-size: 1.02rem;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(230, 198, 117, 0.55);
+      padding-bottom: 2px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 52px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .about-text {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .service-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(230, 198, 117, 0.22);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-card h3 {
+      font-size: 1.45rem;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .service-duration {
+      font-size: 0.85rem;
+      color: #e2d9ec;
+    }
+
+    .select-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .select-btn:hover {
+      background: var(--gold);
+      color: #1b1026;
+    }
+
+    /* Booking Form */
+    .booking-box {
+      max-width: 620px;
+      margin: 28px auto 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 7, 26, 0.7);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Map */
+    .map-wrap {
+      margin-top: 24px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #140921;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      display: block;
+    }
+
+    .map-cta {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* Social & Footer */
+    footer {
+      background: #140822;
+      border-top: 1px solid var(--border-soft);
+      padding: 36px 20px 88px;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .social-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.04);
+      transition: 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .copyright {
+      color: #9f93ad;
+      font-size: 0.85rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 99;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #1d102c;
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .floating-wa span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      display: inline-block;
+    }
+
+    @media (max-width: 520px) {
+      .hero-buttons {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .booking-box {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-gold/25 selection:text-forest">
+<body>
 
-    <!-- ==================== HEADER ==================== -->
-    <header class="sticky top-0 z-40 w-full bg-cream/90 backdrop-blur-md border-b border-forest/10 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-            <!-- Brand Logo / Name -->
-            <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-forest text-gold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <!-- Minimal Lotus SVG Icon -->
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 20c4.5-2.5 7-6.5 7-10.5 0-1.5-.5-2.8-1.5-3.5-.7 2-2 3.5-3.5 4.2C13.5 7.5 12.8 5 12 3.5c-.8 1.5-1.5 4-2 6.7-1.5-.7-2.8-2.2-3.5-4.2C5.5 6.7 5 8 5 9.5 5 13.5 7.5 17.5 12 20z"/>
-                    </svg>
-                </div>
-                <div class="flex flex-col leading-tight">
-                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-forest">Siam Odyssey</span>
-                    <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-gold font-medium" data-i18n="brandSubtitle">სპა და მასაჟის სტუდია</span>
-                </div>
-            </a>
-
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-forest/80">
-                <a href="#services" class="hover:text-gold transition-colors" data-i18n="navServices">სერვისები</a>
-                <a href="#booking" class="hover:text-gold transition-colors" data-i18n="navBooking">დაჯავშნა</a>
-                <a href="#contact" class="hover:text-gold transition-colors" data-i18n="navContact">კონტაქტი</a>
-            </nav>
-
-            <!-- Language Toggle (KA | EN) -->
-            <div class="flex items-center bg-sage rounded-full p-1 border border-forest/10 shadow-inner" role="group" aria-label="Language Switcher">
-                <button id="btn-ka" onclick="setLanguage('ka')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 bg-forest text-cream shadow-sm">
-                    KA
-                </button>
-                <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 text-forest/70 hover:text-forest">
-                    EN
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative hero-bg text-cream overflow-hidden">
-        <!-- Decorative Gold Circles -->
-        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full border border-gold/20 pointer-events-none"></div>
-        <div class="absolute -bottom-32 -left-24 w-96 h-96 rounded-full border border-gold/15 pointer-events-none"></div>
-
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-20 sm:py-28 lg:py-32 text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/10 border border-gold/30 backdrop-blur-sm text-gold text-xs sm:text-sm tracking-wide mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
-                <span data-i18n="heroBadge">თბილისი • ავთენტური ტაილანდური სპა</span>
-            </div>
-
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight mb-6 text-cream" data-i18n="heroTitle">
-                სიმშვიდისა და ჰარმონიის<br class="hidden sm:block"> ტაილანდური ოაზისი
-            </h1>
-
-            <p class="max-w-2xl mx-auto text-base sm:text-lg text-cream/80 font-light leading-relaxed mb-10" data-i18n="heroSubtitle">
-                აღადგინეთ სხეულისა და გონების ბალანსი ჩვენს სერტიფიცირებულ ტაილანდელ სპეციალისტებთან. მშვიდი გარემო, ნატურალური ზეთები და ინდივიდუალური ზრუნვა.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold hover:bg-gold-hover text-cream font-medium text-sm sm:text-base shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
-                    <span data-i18n="heroCta">დაჯავშნა</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </a>
-                <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cream/10 hover:bg-cream/15 border border-cream/25 text-cream font-medium text-sm sm:text-base backdrop-blur-sm transition-all duration-200" data-i18n="heroSecondaryCta">
-                    სერვისების ნახვა
-                </a>
-            </div>
-
-            <!-- Subtle Trust Indicators -->
-            <div class="mt-14 pt-8 border-t border-cream/10 grid grid-cols-3 gap-4 max-w-xl mx-auto text-center">
-                <div>
-                    <div class="font-serif text-2xl sm:text-3xl font-semibold text-gold">10+</div>
-                    <div class="text-xs text-cream/70 mt-1" data-i18n="statExp">წლიანი გამოცდილება</div>
-                </div>
-                <div class="border-x border-cream/10">
-                    <div class="font-serif text-2xl sm:text-3xl font-semibold text-gold">100%</div>
-                    <div class="text-xs text-cream/70 mt-1" data-i18n="statOrganic">ნატურალური ზეთები</div>
-                </div>
-                <div>
-                    <div class="font-serif text-2xl sm:text-3xl font-semibold text-gold">7/7</div>
-                    <div class="text-xs text-cream/70 mt-1" data-i18n="statOpen">ყოველდღე 10:00–22:00</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SERVICES & PRICING ==================== -->
-    <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-            <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold" data-i18n="servicesTag">ჩვენი პროცედურები</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-2 mb-4" data-i18n="servicesTitle">
-                სერვისები და ფასები
-            </h2>
-            <p class="text-sm sm:text-base text-forest/70" data-i18n="servicesSubtitle">
-                აირჩიეთ სასურველი პროცედურა და დაჯავშნეთ ვიზიტი რამდენიმე წამში.
-            </p>
-        </div>
-
-        <!-- Services Grid (Populated via JS for smooth translation) -->
-        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            <!-- Dynamic cards injected here -->
-        </div>
-    </section>
-
-    <!-- ==================== INTERACTIVE BOOKING SECTION ==================== -->
-    <section id="booking" class="py-16 sm:py-24 px-4 sm:px-6 bg-sage/60 border-y border-forest/10">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center max-w-xl mx-auto mb-10 sm:mb-12">
-                <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold" data-i18n="bookingTag">ონლაინ ჯავშანი</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-2 mb-3" data-i18n="bookingTitle">
-                    დაჯავშნეთ თქვენი ვიზიტი
-                </h2>
-                <p class="text-sm sm:text-base text-forest/70" data-i18n="bookingSubtitle">
-                    შეავსეთ ფორმა და ჩვენი ადმინისტრატორი უმოკლეს დროში დაგიდასტურებთ დროს.
-                </p>
-            </div>
-
-            <form id="booking-form" class="bg-cream rounded-3xl p-6 sm:p-10 shadow-xl shadow-forest/5 border border-forest/10 space-y-6">
-                <!-- Service Selection -->
-                <div>
-                    <label for="service-select" class="block text-sm font-semibold text-forest mb-2" data-i18n="labelService">აირჩიეთ სერვისი *</label>
-                    <select id="service-select" required class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3.5 text-sm sm:text-base text-forest focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all">
-                        <!-- Options injected by JS -->
-                    </select>
-                </div>
-
-                <!-- Date & Time -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label for="booking-date" class="block text-sm font-semibold text-forest mb-2" data-i18n="labelDate">თარიღი *</label>
-                        <input type="date" id="booking-date" required class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3.5 text-sm sm:text-base text-forest focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all">
-                    </div>
-                    <div>
-                        <label for="booking-time" class="block text-sm font-semibold text-forest mb-2" data-i18n="labelTime">სასურველი დრო *</label>
-                        <select id="booking-time" required class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3.5 text-sm sm:text-base text-forest focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all">
-                            <option value="10:00">10:00</option>
-                            <option value="11:30">11:30</option>
-                            <option value="13:00">13:00</option>
-                            <option value="14:30">14:30</option>
-                            <option value="16:00">16:00</option>
-                            <option value="17:30">17:30</option>
-                            <option value="19:00">19:00</option>
-                            <option value="20:30">20:30</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Name & Phone -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label for="client-name" class="block text-sm font-semibold text-forest mb-2" data-i18n="labelName">სახელი და გვარი *</label>
-                        <input type="text" id="client-name" required placeholder="მაგ: ნინო ბერიძე" class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3.5 text-sm sm:text-base text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all">
-                    </div>
-                    <div>
-                        <label for="client-phone" class="block text-sm font-semibold text-forest mb-2" data-i18n="labelPhone">ტელეფონის ნომერი *</label>
-                        <input type="tel" id="client-phone" required placeholder="+995 5XX XX XX XX" class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3.5 text-sm sm:text-base text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all">
-                    </div>
-                </div>
-
-                <!-- Notes -->
-                <div>
-                    <label for="client-notes" class="block text-sm font-semibold text-forest mb-2" data-i18n="labelNotes">დამატებითი შენიშვნა (არასავალდებულო)</label>
-                    <textarea id="client-notes" rows="3" placeholder="მაგ: სასურველია საშუალო ზეწოლა..." class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-sm sm:text-base text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all resize-none"></textarea>
-                </div>
-
-                <!-- Submit Button -->
-                <button type="submit" class="w-full py-4 rounded-xl bg-forest hover:bg-forest-light text-cream font-semibold text-base shadow-lg shadow-forest/20 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <span data-i18n="btnSubmitBooking">ჯავშნის გაგზავნა</span>
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- ==================== FOOTER & CONTACT ==================== -->
-    <footer id="contact" class="bg-forest text-cream pt-16 pb-24 sm:pb-12 px-4 sm:px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-cream/10">
-                <!-- Brand Info -->
-                <div>
-                    <h3 class="font-serif text-2xl font-bold text-cream mb-2">Siam Odyssey</h3>
-                    <p class="text-sm text-cream/70 leading-relaxed mb-6" data-i18n="footerAbout">
-                        ავთენტური ტაილანდური მასაჟისა და სპას სტუდია თბილისში. შექმნილია თქვენი სრული განტვირთვისთვის.
-                    </p>
-                    <!-- Social Links (Editable placeholder URLs) -->
-                    <div class="flex items-center gap-3">
-                        <a href="https://wa.me/995555123456" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-11 h-11 rounded-full bg-cream/10 hover:bg-[#25D366] text-cream flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5">
-                            <!-- WhatsApp SVG -->
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.98L0 24l6.24-1.64a11.94 11.94 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.88 9.88 0 01-1.52-5.24c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 012.91 7.02c0 5.47-4.45 9.92-9.96 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-                        </a>
-                        <a href="https://facebook.com/siamodyssey.ge" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-11 h-11 rounded-full bg-cream/10 hover:bg-[#1877F2] text-cream flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5">
-                            <!-- Facebook SVG -->
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/></svg>
-                        </a>
-                        <a href="https://instagram.com/siamodyssey.ge" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full bg-cream/10 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] text-cream flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5">
-                            <!-- Instagram SVG -->
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Working Hours -->
-                <div>
-                    <h4 class="font-serif text-xl text-gold mb-4" data-i18n="footerHoursTitle">სამუშაო საათები</h4>
-                    <ul class="space-y-2 text-sm text-cream/80">
-                        <li class="flex justify-between max-w-xs">
-                            <span data-i18n="daysAll">ორშაბათი – კვირა</span>
-                            <span class="font-medium text-cream">10:00 – 22:00</span>
-                        </li>
-                        <li class="text-xs text-cream/60 pt-2" data-i18n="lastBookingNote">
-                            * ბოლო ჯავშანი მიიღება 20:30 საათამდე
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Location & Phone -->
-                <div>
-                    <h4 class="font-serif text-xl text-gold mb-4" data-i18n="footerContactTitle">კონტაქტი</h4>
-                    <ul class="space-y-3 text-sm text-cream/80">
-                        <li class="flex items-start gap-2.5">
-                            <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            <span data-i18n="addressText">თბილისი, საქართველო (მისამართის შეცვლა მარტივად)</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                            <a href="tel:+995555123456" class="hover:text-gold transition-colors">+995 555 12 34 56</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-6 text-center text-xs text-cream/50">
-                © 2026 Siam Odyssey. <span data-i18n="rights">ყველა უფლება დაცულია.</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
-    <a href="https://wa.me/995555123456" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-       class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl shadow-black/25 flex items-center justify-center hover:scale-110 transition-transform duration-200">
-        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.98L0 24l6.24-1.64a11.94 11.94 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.88 9.88 0 01-1.52-5.24c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 012.91 7.02c0 5.47-4.45 9.92-9.96 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-    </a>
-
-    <!-- ==================== CONFIRMATION MODAL ==================== -->
-    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-        <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-forest/10 animate-modal relative">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sage hover:bg-forest/10 text-forest flex items-center justify-center transition-colors" aria-label="Close">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-
-            <div class="w-14 h-14 rounded-full bg-sage text-forest flex items-center justify-center mx-auto mb-4">
-                <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            </div>
-
-            <h3 class="font-serif text-2xl font-bold text-center text-forest mb-2" data-i18n="modalTitle">
-                ჯავშანი მიღებულია!
-            </h3>
-            <p class="text-sm text-center text-forest/70 mb-6" data-i18n="modalSubtitle">
-                გმადლობთ! შეგიძლიათ დეტალები პირდაპირ WhatsApp-შიც გამოგვიგზავნოთ უფრო სწრაფი დადასტურებისთვის.
-            </p>
-
-            <!-- Summary Card -->
-            <div id="modal-summary" class="bg-white rounded-2xl p-4 border border-forest/10 text-sm space-y-2 mb-6 text-forest">
-                <!-- Populated dynamically -->
-            </div>
-
-            <div class="flex flex-col gap-3">
-                <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
-                   class="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-colors">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.98L0 24l6.24-1.64a11.94 11.94 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.88 9.88 0 01-1.52-5.24c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 012.91 7.02c0 5.47-4.45 9.92-9.96 9.92z"/></svg>
-                    <span data-i18n="btnSendWhatsApp">WhatsApp-ში გაგზავნა</span>
-                </a>
-                <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-sage hover:bg-forest/10 text-forest font-medium text-sm transition-colors" data-i18n="btnClose">
-                    დახურვა
-                </button>
-            </div>
-        </div>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <a href="#" class="brand-mini">Siam Odyssey</a>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" id="btn-ka" onclick="setLanguage('ka')">KA</button>
     </div>
+  </header>
 
-    <!-- ==================== JAVASCRIPT ==================== -->
-    <script>
-        // Editable WhatsApp phone number (country code + number, no + or spaces)
-        const WHATSAPP_NUMBER = "995555123456";
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge" data-i18n="badge">Book in 10 seconds — smart booking page</div>
+      <h1>Siam Odyssey Thai<br>Massage and Spa</h1>
+      <div class="gold-line"></div>
+      <p class="tagline" data-i18n="tagline">Relax · Restore · Rebalance — Tbilisi</p>
+      <div class="hero-meta">
+        <span data-i18n="heroAddress">Ioseb Grishashvili St 35, 0105 Tbilisi, Georgia · Open daily · 11:00 AM — 12:00 AM</span><br>
+        Tel. &amp; WhatsApp: <a href="tel:+995551155613">+995551155613</a>
+      </div>
 
-        // Current active language ('ka' or 'en')
-        let currentLang = 'ka';
+      <div class="hero-buttons">
+        <a href="#booking" class="btn btn-gold" data-i18n="btnBook">Book an appointment</a>
+        <a href="https://wa.me/995551155613" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
+        <a href="tel:+995551155613" class="btn btn-outline" data-i18n="btnCall">Call · +995551155613</a>
+        <a href="https://maps.app.goo.gl/jVqB7Z36daLLC9Uj9" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btnDirections">Directions</a>
+      </div>
+    </div>
+  </section>
 
-        // Translations Dictionary
-        const i18n = {
-            ka: {
-                brandSubtitle: "სპა და მასაჟის სტუდია",
-                navServices: "სერვისები",
-                navBooking: "დაჯავშნა",
-                navContact: "კონტაქტი",
-                heroBadge: "თბილისი • ავთენტური ტაილანდური სპა",
-                heroTitle: "სიმშვიდისა და ჰარმონიის<br class='hidden sm:block'> ტაილანდური ოაზისი",
-                heroSubtitle: "აღადგინეთ სხეულისა და გონების ბალანსი ჩვენს სერტიფიცირებულ ტაილანდელ სპეციალისტებთან. მშვიდი გარემო, ნატურალური ზეთები და ინდივიდუალური ზრუნვა.",
-                heroCta: "დაჯავშნა",
-                heroSecondaryCta: "სერვისების ნახვა",
-                statExp: "წლიანი გამოცდილება",
-                statOrganic: "ნატურალური ზეთები",
-                statOpen: "ყოველდღე 10:00–22:00",
-                servicesTag: "ჩვენი პროცედურები",
-                servicesTitle: "სერვისები და ფასები",
-                servicesSubtitle: "აირჩიეთ სასურველი პროცედურა და დაჯავშნეთ ვიზიტი რამდენიმე წამში.",
-                selectBtn: "არჩევა",
-                minLabel: "წთ",
-                bookingTag: "ონლაინ ჯავშანი",
-                bookingTitle: "დაჯავშნეთ თქვენი ვიზიტი",
-                bookingSubtitle: "შეავსეთ ფორმა და ჩვენი ადმინისტრატორი უმოკლეს დროში დაგიდასტურებთ დროს.",
-                labelService: "აირჩიეთ სერვისი *",
-                labelDate: "თარიღი *",
-                labelTime: "სასურველი დრო *",
-                labelName: "სახელი და გვარი *",
-                labelPhone: "ტელეფონის ნომერი *",
-                labelNotes: "დამატებითი შენიშვნა (არასავალდებულო)",
-                placeholderName: "მაგ: ნინო ბერიძე",
-                placeholderNotes: "მაგ: სასურველია საშუალო ზეწოლა...",
-                btnSubmitBooking: "ჯავშნის გაგზავნა",
-                footerAbout: "ავთენტური ტაილანდური მასაჟისა და სპას სტუდია თბილისში. შექმნილია თქვენი სრული განტვირთვისთვის.",
-                footerHoursTitle: "სამუშაო საათები",
-                daysAll: "ორშაბათი – კვირა",
-                lastBookingNote: "* ბოლო ჯავშანი მიიღება 20:30 საათამდე",
-                footerContactTitle: "კონტაქტი",
-                addressText: "თბილისი, საქართველო (მისამართის შეცვლა მარტივად)",
-                rights: "ყველა უფლება დაცულია.",
-                modalTitle: "ჯავშანი მიღებულია!",
-                modalSubtitle: "გმადლობთ! შეგიძლიათ დეტალები პირდაპირ WhatsApp-შიც გამოგვიგზავნოთ უფრო სწრაფი დადასტურებისთვის.",
-                btnSendWhatsApp: "WhatsApp-ში გაგზავნა",
-                btnClose: "დახურვა",
-                summaryService: "სერვისი",
-                summaryDate: "თარიღი",
-                summaryTime: "დრო",
-                summaryName: "სახელი",
-                summaryPhone: "ტელეფონი",
-                summaryNotes: "შენიშვნა"
-            },
-            en: {
-                brandSubtitle: "Thai Massage & Spa Studio",
-                navServices: "Services",
-                navBooking: "Book Now",
-                navContact: "Contact",
-                heroBadge: "Tbilisi • Authentic Thai Spa",
-                heroTitle: "A Thai Oasis of Calm<br class='hidden sm:block'> & Inner Harmony",
-                heroSubtitle: "Restore balance to body and mind with our certified Thai therapists. Serene ambiance, organic oils, and personalized care.",
-                heroCta: "Book Now",
-                heroSecondaryCta: "View Services",
-                statExp: "Years Experience",
-                statOrganic: "Natural Oils",
-                statOpen: "Daily 10:00–22:00",
-                servicesTag: "Our Treatments",
-                servicesTitle: "Services & Pricing",
-                servicesSubtitle: "Select your preferred ritual and book your visit in just a few seconds.",
-                selectBtn: "Select",
-                minLabel: "min",
-                bookingTag: "Online Booking",
-                bookingTitle: "Reserve Your Visit",
-                bookingSubtitle: "Fill out the form below and our concierge will confirm your appointment shortly.",
-                labelService: "Select Service *",
-                labelDate: "Date *",
-                labelTime: "Preferred Time *",
-                labelName: "Full Name *",
-                labelPhone: "Phone Number *",
-                labelNotes: "Additional Notes (Optional)",
-                placeholderName: "e.g. Nino Beridze",
-                placeholderNotes: "e.g. Medium pressure preferred...",
-                btnSubmitBooking: "Confirm Booking",
-                footerAbout: "Authentic Thai massage and spa sanctuary in Tbilisi. Crafted for your complete relaxation.",
-                footerHoursTitle: "Working Hours",
-                daysAll: "Monday – Sunday",
-                lastBookingNote: "* Last booking is accepted at 20:30",
-                footerContactTitle: "Contact",
-                addressText: "Tbilisi, Georgia (Easy to update address)",
-                rights: "All rights reserved.",
-                modalTitle: "Booking Received!",
-                modalSubtitle: "Thank you! You can also send your booking details directly via WhatsApp for faster confirmation.",
-                btnSendWhatsApp: "Send via WhatsApp",
-                btnClose: "Close",
-                summaryService: "Service",
-                summaryDate: "Date",
-                summaryTime: "Time",
-                summaryName: "Name",
-                summaryPhone: "Phone",
-                summaryNotes: "Notes"
-            }
-        };
+  <!-- Info Strip -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-label" data-i18n="lblAddress">Address</div>
+          <div class="info-value">
+            <a href="https://maps.app.goo.gl/jVqB7Z36daLLC9Uj9" target="_blank" rel="noopener">
+              Ioseb Grishashvili St 35, 0105 Tbilisi, Georgia
+            </a>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-label" data-i18n="lblHours">Opening Hours</div>
+          <div class="info-value" data-i18n="valHours">Open daily · 11:00 AM — 12:00 AM</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label" data-i18n="lblPhone">Phone</div>
+          <div class="info-value"><a href="tel:+995551155613">+995551155613</a></div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">WhatsApp</div>
+          <div class="info-value"><a href="https://wa.me/995551155613" target="_blank" rel="noopener">+995551155613</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        // Services Data
-        const servicesData = [
-            {
-                id: "traditional-thai",
-                title: { ka: "ტრადიციული ტაილანდური მასაჟი", en: "Traditional Thai Massage" },
-                desc: {
-                    ka: "უძველესი ტექნიკა აკუპრესურისა და იოგას გაჭიმვების შერწყმით. ხსნის კუნთების დაძაბულობას და აღადგენს ენერგიას.",
-                    en: "Ancient healing combining acupressure and assisted yoga stretches to release tension and restore energy."
-                },
-                options: [
-                    { duration: 60, price: 120 },
-                    { duration: 90, price: 165 }
-                ]
-            },
-            {
-                id: "aromatherapy",
-                title: { ka: "არომათერაპიული მასაჟი", en: "Aromatherapy Oil Massage" },
-                desc: {
-                    ka: "მშვიდი, რელაქსაციური მასაჟი თბილი ნატურალური ეთერზეთებით. ამცირებს სტრესს და აუმჯობესებს ძილს.",
-                    en: "Gentle, soothing massage with warm natural essential oils to calm the nervous system and elevate mood."
-                },
-                options: [
-                    { duration: 60, price: 135 },
-                    { duration: 90, price: 185 }
-                ]
-            },
-            {
-                id: "foot-reflexology",
-                title: { ka: "ფეხის რეფლექსოთერაპია", en: "Foot Reflexology" },
-                desc: {
-                    ka: "ტერფის ბიოლოგიურად აქტიურ წერტილებზე ზემოქმედება. ხსნის სიმძიმეს ფეხებში და აუმჯობესებს სისხლის მიმოქცევას.",
-                    en: "Targeted pressure on reflex points of the feet to relieve fatigue and stimulate full-body circulation."
-                },
-                options: [
-                    { duration: 60, price: 95 },
-                    { duration: 90, price: 135 }
-                ]
-            },
-            {
-                id: "hot-stone",
-                title: { ka: "ცხელი ქვების მასაჟი", en: "Hot Stone Therapy" },
-                desc: {
-                    ka: "ბაზალტის თბილი ქვებისა და ზეთის კომბინაცია ღრმა კუნთოვანი რელაქსაციისა და სითბური თერაპიისთვის.",
-                    en: "Smooth heated basalt stones combined with aromatic oil for deep muscular relaxation and warmth."
-                },
-                options: [
-                    { duration: 60, price: 150 },
-                    { duration: 90, price: 210 }
-                ]
-            }
-        ];
+  <!-- About Us -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title" data-i18n="aboutTitle">About us</h2>
+      <div class="gold-line"></div>
+      <p class="about-text" data-i18n="aboutText">
+        Welcome to Siam Odyssey Thai Massage and Spa in Tbilisi. Choose your treatment and duration from our menu — deep sport, coconut oil, hot oil, aromatherapy, oil, Thai royal, Thai, back and shoulders and foot massage, body scrub + aroma, and hotel service — pick your time, and book in seconds. Every booking is sent directly to our WhatsApp and we confirm right away.
+      </p>
+    </div>
+  </section>
 
-        // Render Service Cards
-        function renderServices() {
-            const grid = document.getElementById('services-grid');
-            const select = document.getElementById('service-select');
-            const minTxt = i18n[currentLang].minLabel;
-            const selectTxt = i18n[currentLang].selectBtn;
+  <!-- Services -->
+  <section class="section" id="services" style="padding-top: 10px;">
+    <div class="container">
+      <h2 class="section-title" data-i18n="servicesTitle">Our Treatments</h2>
+      <div class="gold-line"></div>
+      <div class="services-grid" id="services-grid"></div>
+    </div>
+  </section>
 
-            grid.innerHTML = '';
-            const currentSelectedValue = select.value;
-            select.innerHTML = '';
+  <!-- Booking Form -->
+  <section class="section" id="booking">
+    <div class="container">
+      <h2 class="section-title" data-i18n="bookingTitle">Book an Appointment</h2>
+      <div class="gold-line"></div>
+      <form class="booking-box" id="booking-form" onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label for="service-select" data-i18n="lblService">Treatment</label>
+          <select id="service-select" required></select>
+        </div>
 
-            servicesData.forEach(srv => {
-                const title = srv.title[currentLang];
-                const desc = srv.desc[currentLang];
-                const opt60 = srv.options[0];
-                const opt90 = srv.options[1];
+        <div class="form-row">
+          <div class="form-group">
+            <label for="duration-select" data-i18n="lblDuration">Duration</label>
+            <select id="duration-select">
+              <option value="60 min">60 min</option>
+              <option value="90 min">90 min</option>
+              <option value="120 min">120 min</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="book-date" data-i18n="lblDate">Date</label>
+            <input type="date" id="book-date" required />
+          </div>
+        </div>
 
-                // Populate select dropdown options
-                srv.options.forEach(opt => {
-                    const optionEl = document.createElement('option');
-                    const val = `${srv.id}-${opt.duration}`;
-                    optionEl.value = val;
-                    optionEl.textContent = `${title} — ${opt.duration} ${minTxt} (${opt.price} ₾)`;
-                    select.appendChild(optionEl);
-                });
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-time" data-i18n="lblTime">Preferred Time</label>
+            <input type="time" id="book-time" value="15:00" required />
+          </div>
+          <div class="form-group">
+            <label for="book-name" data-i18n="lblName">Your Name</label>
+            <input type="text" id="book-name" placeholder="Name" required />
+          </div>
+        </div>
 
-                // Build Card HTML
-                const card = document.createElement('div');
-                card.className = "bg-white rounded-3xl p-6 sm:p-8 border border-forest/10 shadow-sm hover:shadow-xl hover:border-gold/40 transition-all duration-300 flex flex-col justify-between group";
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-start justify-between gap-4 mb-3">
-                            <h3 class="font-serif text-2xl font-semibold text-forest group-hover:text-gold transition-colors">${title}</h3>
-                            <span class="w-8 h-8 rounded-full bg-sage text-gold flex items-center justify-center shrink-0">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20c4.5-2.5 7-6.5 7-10.5 0-1.5-.5-2.8-1.5-3.5-.7 2-2 3.5-3.5 4.2C13.5 7.5 12.8 5 12 3.5c-.8 1.5-1.5 4-2 6.7-1.5-.7-2.8-2.2-3.5-4.2C5.5 6.7 5 8 5 9.5 5 13.5 7.5 17.5 12 20z"/></svg>
-                            </span>
-                        </div>
-                        <p class="text-sm text-forest/70 leading-relaxed mb-6">${desc}</p>
-                    </div>
+        <div class="form-group">
+          <label for="book-phone" data-i18n="lblCustomerPhone">Phone / WhatsApp</label>
+          <input type="tel" id="book-phone" placeholder="+995..." required />
+        </div>
 
-                    <div class="space-y-3 pt-4 border-t border-forest/10">
-                        <div class="flex items-center justify-between gap-3 bg-cream rounded-2xl px-4 py-2.5 border border-forest/5">
-                            <div class="flex items-center gap-3">
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage text-forest">${opt60.duration} ${minTxt}</span>
-                                <span class="font-serif text-xl font-bold text-forest">${opt60.price} ₾</span>
-                            </div>
-                            <button type="button" onclick="selectService('${srv.id}-${opt60.duration}')"
-                                    class="px-4 py-1.5 rounded-full bg-forest hover:bg-gold text-cream text-xs font-medium transition-colors">
-                                ${selectTxt}
-                            </button>
-                        </div>
+        <button type="submit" class="btn btn-wa" style="width: 100%;" data-i18n="btnConfirm">
+          Send Booking via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
 
-                        <div class="flex items-center justify-between gap-3 bg-cream rounded-2xl px-4 py-2.5 border border-forest/5">
-                            <div class="flex items-center gap-3">
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage text-forest">${opt90.duration} ${minTxt}</span>
-                                <span class="font-serif text-xl font-bold text-forest">${opt90.price} ₾</span>
-                            </div>
-                            <button type="button" onclick="selectService('${srv.id}-${opt90.duration}')"
-                                    class="px-4 py-1.5 rounded-full bg-forest hover:bg-gold text-cream text-xs font-medium transition-colors">
-                                ${selectTxt}
-                            </button>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
+  <!-- Google Map -->
+  <section class="section" id="map" style="padding-top: 10px;">
+    <div class="container">
+      <h2 class="section-title" data-i18n="mapTitle">Find Us</h2>
+      <div class="gold-line"></div>
+      <div class="map-wrap">
+        <iframe
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Ioseb%20Grishashvili%20St%2035,%200105%20Tbilisi,%20Georgia&t=&z=16&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+      <div class="map-cta">
+        <a href="https://maps.app.goo.gl/jVqB7Z36daLLC9Uj9" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="btnOpenMap">
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
 
-            if (currentSelectedValue) {
-                select.value = currentSelectedValue;
-            }
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <h3 class="serif" style="color: var(--gold); font-size: 1.8rem;">Siam Odyssey Thai Massage and Spa</h3>
+      <div class="social-links">
+        <a href="https://wa.me/995551155613" target="_blank" rel="noopener" class="social-btn">WhatsApp</a>
+        <a href="https://www.instagram.com/sutatineebuasay?dmpr=MXc5Nm4wZ3Y0eXVo" target="_blank" rel="noopener" class="social-btn">Instagram</a>
+        <a href="https://www.facebook.com/share/1GKzNBkHXx/" target="_blank" rel="noopener" class="social-btn">Facebook</a>
+        <a href="https://maps.app.goo.gl/jVqB7Z36daLLC9Uj9" target="_blank" rel="noopener" class="social-btn">Google Maps</a>
+      </div>
+      <p class="copyright">© 2026 Siam Odyssey Thai Massage and Spa · Ioseb Grishashvili St 35, Tbilisi</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/995551155613" target="_blank" rel="noopener" class="floating-wa">
+    <span class="dot"></span>
+    <span data-i18n="floatingText">Any questions?</span>
+  </a>
+
+  <script>
+    const WHATSAPP_NUMBER = "995551155613";
+
+    const translations = {
+      en: {
+        badge: "Book in 10 seconds — smart booking page",
+        tagline: "Relax · Restore · Rebalance — Tbilisi",
+        heroAddress: "Ioseb Grishashvili St 35, 0105 Tbilisi, Georgia · Open daily · 11:00 AM — 12:00 AM",
+        btnBook: "Book an appointment",
+        btnCall: "Call · +995551155613",
+        btnDirections: "Directions",
+        lblAddress: "Address",
+        lblHours: "Opening Hours",
+        valHours: "Open daily · 11:00 AM — 12:00 AM",
+        lblPhone: "Phone",
+        aboutTitle: "About us",
+        aboutText: "Welcome to Siam Odyssey Thai Massage and Spa in Tbilisi. Choose your treatment and duration from our menu — deep sport, coconut oil, hot oil, aromatherapy, oil, Thai royal, Thai, back and shoulders and foot massage, body scrub + aroma, and hotel service — pick your time, and book in seconds. Every booking is sent directly to our WhatsApp and we confirm right away.",
+        servicesTitle: "Our Treatments",
+        bookingTitle: "Book an Appointment",
+        lblService: "Treatment",
+        lblDuration: "Duration",
+        lblDate: "Date",
+        lblTime: "Preferred Time",
+        lblName: "Your Name",
+        lblCustomerPhone: "Phone / WhatsApp",
+        btnConfirm: "Send Booking via WhatsApp",
+        mapTitle: "Find Us",
+        btnOpenMap: "Open in Google Maps",
+        floatingText: "Any questions?",
+        selectBtn: "Select"
+      },
+      ka: {
+        badge: "დაჯავშნე 10 წამში — მარტივი ჯავშანი",
+        tagline: "განტვირთვა · აღდგენა · ბალანსი — თბილისი",
+        heroAddress: "იოსებ გრიშაშვილის ქ. 35, 0105 თბილისი · ყოველდღე · 11:00 — 00:00",
+        btnBook: "ვიზიტის დაჯავშნა",
+        btnCall: "დარეკვა · +995551155613",
+        btnDirections: "მისამართი",
+        lblAddress: "მისამართი",
+        lblHours: "სამუშაო საათები",
+        valHours: "ყოველდღე · 11:00 — 00:00",
+        lblPhone: "ტელეფონი",
+        aboutTitle: "ჩვენს შესახებ",
+        aboutText: "კეთილი იყოს თქვენი მობრძანება Siam Odyssey Thai Massage and Spa-ში, თბილისში. აირჩიეთ სასურველი პროცედურა და ხანგრძლივობა ჩვენი მენიუდან — სპორტული, ქოქოსის ზეთით, ცხელი ზეთით, არომათერაპია, კლასიკური ზეთის, ტაილანდური სამეფო, ტრადიციული ტაილანდური, ზურგისა და მხრების, ფეხის მასაჟი, სხეულის სკრაბი + არომა და სასტუმროს სერვისი — მიუთითეთ დრო და დაჯავშნეთ წამებში. ჯავშანი პირდაპირ იგზავნება ჩვენს WhatsApp-ში.",
+        servicesTitle: "ჩვენი პროცედურები",
+        bookingTitle: "ვიზიტის დაჯავშნა",
+        lblService: "პროცედურა",
+        lblDuration: "ხანგრძლივობა",
+        lblDate: "თარიღი",
+        lblTime: "სასურველი დრო",
+        lblName: "თქვენი სახელი",
+        lblCustomerPhone: "ტელეფონი / WhatsApp",
+        btnConfirm: "ჯავშნის გაგზავნა WhatsApp-ში",
+        mapTitle: "ჩვენი ლოკაცია",
+        btnOpenMap: "Google Maps-ში გახსნა",
+        floatingText: "გაქვთ კითხვა?",
+        selectBtn: "არჩევა"
+      }
+    };
+
+    const services = [
+      { id: "thai", en: "Thai Traditional Massage", ka: "ტრადიციული ტაილანდური მასაჟი", enDesc: "Deep stretching and acupressure", kaDesc: "ღრმა გაჭიმვები და წერტილოვანი მასაჟი", dur: "60 / 90 / 120 min" },
+      { id: "royal", en: "Thai Royal Massage", ka: "ტაილანდური სამეფო მასაჟი", enDesc: "Precision pressure-point therapy", kaDesc: "წერტილოვანი სამეფო თერაპია", dur: "60 / 90 min" },
+      { id: "sport", en: "Deep Sport Massage", ka: "სპორტული ღრმა მასაჟი", enDesc: "Strong recovery for tired muscles", kaDesc: "ძლიერი აღდგენითი მასაჟი კუნთებისთვის", dur: "60 / 90 min" },
+      { id: "coconut", en: "Coconut Oil Massage", ka: "ქოქოსის ზეთის მასაჟი", enDesc: "Nourishing and deeply relaxing", kaDesc: "მკვებავი და მომადუნებელი მასაჟი", dur: "60 / 90 min" },
+      { id: "hot_oil", en: "Hot Oil Massage", ka: "ცხელი ზეთის მასაჟი", enDesc: "Warm soothing oil therapy", kaDesc: "თბილი დამამშვიდებელი ზეთის თერაპია", dur: "60 / 90 min" },
+      { id: "aroma", en: "Aromatherapy Massage", ka: "არომათერაპიის მასაჟი", enDesc: "Essential oils for full relaxation", kaDesc: "ეთერზეთებით სრული განტვირთვა", dur: "60 / 90 min" },
+      { id: "back_foot", en: "Back, Shoulders & Foot", ka: "ზურგის, მხრებისა და ფეხის მასაჟი", enDesc: "Targeted relief from tension", kaDesc: "დაძაბულობის მიზნობრივი მოხსნა", dur: "60 min" },
+      { id: "scrub", en: "Body Scrub + Aroma", ka: "სხეულის სკრაბი + არომა", enDesc: "Exfoliation followed by aroma massage", kaDesc: "სკრაბი და დამამშვიდებელი არომა მასაჟი", dur: "90 min" },
+      { id: "hotel", en: "Hotel Service", ka: "სასტუმროს სერვისი (გამოძახებით)", enDesc: "Available at your hotel in Tbilisi", kaDesc: "მომსახურება თქვენს სასტუმროში", dur: "60 / 90 min" }
+    ];
+
+    let currentLang = "en";
+
+    function renderServices() {
+      const grid = document.getElementById("services-grid");
+      const select = document.getElementById("service-select");
+      grid.innerHTML = "";
+      select.innerHTML = "";
+
+      services.forEach(s => {
+        const title = s[currentLang];
+        const desc = currentLang === "en" ? s.enDesc : s.kaDesc;
+        const btnText = translations[currentLang].selectBtn;
+
+        const card = document.createElement("div");
+        card.className = "service-card";
+        card.innerHTML = `
+          <div>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-duration">${s.dur}</span>
+            <button type="button" class="select-btn" onclick="chooseService('${s.id}')">${btnText}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = title;
+        select.appendChild(opt);
+      });
+    }
+
+    function chooseService(id) {
+      document.getElementById("service-select").value = id;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-ka").classList.toggle("active", lang === "ka");
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
         }
+      });
 
-        // Switch Language
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
+      renderServices();
+    }
 
-            // Update Toggle Buttons UI
-            const btnKa = document.getElementById('btn-ka');
-            const btnEn = document.getElementById('btn-en');
-            if (lang === 'ka') {
-                btnKa.className = "px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 bg-forest text-cream shadow-sm";
-                btnEn.className = "px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 text-forest/70 hover:text-forest";
-            } else {
-                btnEn.className = "px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 bg-forest text-cream shadow-sm";
-                btnKa.className = "px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 text-forest/70 hover:text-forest";
-            }
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const serviceId = document.getElementById("service-select").value;
+      const serviceObj = services.find(s => s.id === serviceId);
+      const serviceName = serviceObj ? serviceObj.en : serviceId;
+      const duration = document.getElementById("duration-select").value;
+      const date = document.getElementById("book-date").value;
+      const time = document.getElementById("book-time").value;
+      const name = document.getElementById("book-name").value;
+      const phone = document.getElementById("book-phone").value;
 
-            // Translate all data-i18n elements
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (i18n[lang][key]) {
-                    el.innerHTML = i18n[lang][key];
-                }
-            });
+      const message =
+        `Hello! I would like to book an appointment at Siam Odyssey:%0A` +
+        `• Treatment: ${serviceName}%0A` +
+        `• Duration: ${duration}%0A` +
+        `• Date: ${date}%0A` +
+        `• Time: ${time}%0A` +
+        `• Name: ${name}%0A` +
+        `• Phone: ${phone}`;
 
-            // Update placeholders
-            document.getElementById('client-name').placeholder = i18n[lang].placeholderName;
-            document.getElementById('client-notes').placeholder = i18n[lang].placeholderNotes;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    }
 
-            // Re-render services & select dropdown
-            renderServices();
-        }
-
-        // Pre-select a service and scroll smoothly to booking form
-        function selectService(value) {
-            const select = document.getElementById('service-select');
-            select.value = value;
-            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-            // Subtle highlight effect
-            select.classList.add('ring-2', 'ring-gold');
-            setTimeout(() => select.classList.remove('ring-2', 'ring-gold'), 1200);
-        }
-
-        // Handle Booking Form Submit
-        document.getElementById('booking-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const selectEl = document.getElementById('service-select');
-            const serviceText = selectEl.options[selectEl.selectedIndex].text;
-            const date = document.getElementById('booking-date').value;
-            const time = document.getElementById('booking-time').value;
-            const name = document.getElementById('client-name').value.trim();
-            const phone = document.getElementById('client-phone').value.trim();
-            const notes = document.getElementById('client-notes').value.trim();
-
-            const t = i18n[currentLang];
-
-            // Build Modal Summary
-            const summaryHtml = `
-                <div class="flex justify-between gap-4 border-b border-forest/5 pb-2">
-                    <span class="text-forest/60">${t.summaryService}:</span>
-                    <span class="font-semibold text-right">${serviceText}</span>
-                </div>
-                <div class="flex justify-between gap-4 border-b border-forest/5 pb-2">
-                    <span class="text-forest/60">${t.summaryDate}:</span>
-                    <span class="font-semibold">${date}</span>
-                </div>
-                <div class="flex justify-between gap-4 border-b border-forest/5 pb-2">
-                    <span class="text-forest/60">${t.summaryTime}:</span>
-                    <span class="font-semibold">${time}</span>
-                </div>
-                <div class="flex justify-between gap-4 border-b border-forest/5 pb-2">
-                    <span class="text-forest/60">${t.summaryName}:</span>
-                    <span class="font-semibold text-right">${name}</span>
-                </div>
-                <div class="flex justify-between gap-4 ${notes ? 'border-b border-forest/5 pb-2' : ''}">
-                    <span class="text-forest/60">${t.summaryPhone}:</span>
-                    <span class="font-semibold">${phone}</span>
-                </div>
-                ${notes ? `<div class="pt-1"><span class="text-forest/60 block mb-0.5">${t.summaryNotes}:</span><span class="italic">${notes}</span></div>` : ''}
-            `;
-            document.getElementById('modal-summary').innerHTML = summaryHtml;
-
-            // Build WhatsApp Message URL
-            const waMessage = currentLang === 'ka'
-                ? `გამარჯობა Siam Odyssey! მსურს დაჯავშნა:\n• სერვისი: ${serviceText}\n• თარიღი: ${date}\n• დრო: ${time}\n• სახელი: ${name}\n• ტელეფონი: ${phone}${notes ? `\n• შენიშვნა: ${notes}` : ''}`
-                : `Hello Siam Odyssey! I would like to book an appointment:\n• Service: ${serviceText}\n• Date: ${date}\n• Time: ${time}\n• Name: ${name}\n• Phone: ${phone}${notes ? `\n• Notes: ${notes}` : ''}`;
-
-            document.getElementById('modal-whatsapp-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
-
-            // Show Modal
-            const modal = document.getElementById('confirmation-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        });
-
-        function closeModal() {
-            const modal = document.getElementById('confirmation-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Initialize on load
-        window.addEventListener('DOMContentLoaded', () => {
-            // Set minimum booking date to today
-            const today = new Date().toISOString().split('T')[0];
-            const dateInput = document.getElementById('booking-date');
-            dateInput.min = today;
-            dateInput.value = today;
-
-            // Initial render
-            renderServices();
-        });
-    </script>
+    // Default date = today
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("book-date").value = today;
+    setLanguage("en");
+  </script>
 </body>
 </html>
