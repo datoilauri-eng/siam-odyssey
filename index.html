@@ -242,7 +242,7 @@
 
     .t-img-wrap {
       position: relative;
-      height: 200px;
+      height: 210px;
       overflow: hidden;
       background: #160a24;
     }
@@ -270,7 +270,7 @@
       position: absolute;
       bottom: 12px;
       left: 12px;
-      background: rgba(15, 7, 26, 0.78);
+      background: rgba(15, 7, 26, 0.82);
       color: #fff;
       font-size: 0.78rem;
       font-weight: 500;
@@ -288,7 +288,7 @@
     }
 
     .t-title {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       color: #fff;
       line-height: 1.2;
     }
@@ -315,22 +315,20 @@
       letter-spacing: 0.3px;
     }
 
-    .add-btn {
-      background: transparent;
+    .book-btn {
+      background: var(--gold);
       border: 1px solid var(--gold);
-      color: #fff;
-      padding: 8px 20px;
+      color: #1c1028;
+      padding: 9px 20px;
       border-radius: 999px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .add-btn:hover,
-    .t-card.selected .add-btn {
-      background: var(--gold);
-      color: #1c1028;
+    .book-btn:hover {
+      background: var(--gold-dark);
     }
 
     /* Booking Box */
@@ -355,7 +353,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       padding: 6px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -366,427 +364,10 @@
       border: none;
       color: #ff8e8e;
       cursor: pointer;
-      font-size: 0.85rem;
-      margin-left: 8px;
+      font-size: 0.9rem;
+      margin-left: 10px;
     }
 
     .summary-total {
       display: flex;
       justify-content: space-between;
-      font-weight: 700;
-      color: var(--gold);
-      font-size: 1.08rem;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.86rem; color: var(--gold); margin-bottom: 6px; }
-    .form-group input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(15, 7, 26, 0.7);
-      color: #fff;
-      font-size: 0.95rem;
-    }
-
-    /* Map */
-    .map-wrap {
-      margin-top: 20px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-soft);
-    }
-    .map-wrap iframe { width: 100%; height: 320px; border: 0; display: block; }
-
-    /* Footer */
-    footer {
-      background: #140822;
-      border-top: 1px solid var(--border-soft);
-      padding: 36px 20px 88px;
-      text-align: center;
-    }
-    .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
-    .social-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.88rem;
-    }
-    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .copyright { color: #9f93ad; font-size: 0.84rem; }
-
-    /* Floating WhatsApp */
-    .floating-wa {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 99;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: #1d102c;
-      color: #fff;
-      border: 1px solid var(--gold);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-    .floating-wa .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--whatsapp); }
-
-    @media (max-width: 520px) {
-      .hero-buttons, .form-row { grid-template-columns: 1fr; }
-      .booking-box { padding: 18px; }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="topbar">
-    <a href="#" class="brand-mini">Siam Odyssey</a>
-    <div class="lang-switch">
-      <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
-      <button class="lang-btn" id="btn-ka" onclick="setLanguage('ka')">KA</button>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="badge" data-i18n="badge">Book in 10 seconds — smart booking page</div>
-      <h1>Siam Odyssey Thai<br>Massage and Spa</h1>
-      <div class="gold-line"></div>
-      <p class="tagline" data-i18n="tagline">Relax · Restore · Rebalance — Tbilisi</p>
-      <div class="hero-meta">
-        <span data-i18n="heroAddress">Ioseb Grishashvili St 35, 0105 Tbilisi, Georgia · Open daily · 11:00 AM — 12:00 AM</span><br>
-        Tel. &amp; WhatsApp: <a href="tel:+995551155613">+995551155613</a>
-      </div>
-      <div class="hero-buttons">
-        <a href="#treatments" class="btn btn-gold" data-i18n="btnBook">Book an appointment</a>
-        <a href="https://wa.me/995551155613" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
-        <a href="tel:+995551155613" class="btn btn-outline" data-i18n="btnCall">Call · +995551155613</a>
-        <a href="https://maps.app.goo.gl/jVqB7Z36daLLC9Uj9" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btnDirections">Directions</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Treatments & Prices -->
-  <section class="section" id="treatments">
-    <div class="container">
-      <h2 class="section-title" data-i18n="treatmentsTitle">Treatments &amp; prices</h2>
-      <p class="section-sub" data-i18n="treatmentsSub">
-        Tap a card to add it to your selection, then book below — your total is shown before you confirm.
-      </p>
-      <div class="gold-line"></div>
-
-      <div class="filter-bar" id="filter-bar"></div>
-      <div class="cards-grid" id="cards-grid"></div>
-    </div>
-  </section>
-
-  <!-- Booking Form -->
-  <section class="section" id="booking" style="padding-top: 10px;">
-    <div class="container">
-      <h2 class="section-title" data-i18n="bookingTitle">Complete your booking</h2>
-      <div class="gold-line"></div>
-      <form class="booking-box" onsubmit="sendToWhatsApp(event)">
-        <div class="selected-summary" id="selected-summary"></div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="book-date" data-i18n="lblDate">Date</label>
-            <input type="date" id="book-date" required />
-          </div>
-          <div class="form-group">
-            <label for="book-time" data-i18n="lblTime">Preferred Time</label>
-            <input type="time" id="book-time" value="15:00" required />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="book-name" data-i18n="lblName">Your Name</label>
-            <input type="text" id="book-name" required />
-          </div>
-          <div class="form-group">
-            <label for="book-phone" data-i18n="lblPhone">Phone / WhatsApp</label>
-            <input type="tel" id="book-phone" placeholder="+995..." required />
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-wa" style="width: 100%;" data-i18n="btnConfirm">
-          Send Booking via WhatsApp
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Map -->
-  <section class="section" id="map" style="padding-top: 10px;">
-    <div class="container">
-      <h2 class="section-title" data-i18n="mapTitle">Find Us</h2>
-      <div class="gold-line"></div>
-      <div class="map-wrap">
-        <iframe loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Ioseb%20Grishashvili%20St%2035,%200105%20Tbilisi,%20Georgia&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <h3 class="serif" style="color: var(--gold); font-size: 1.8rem;">Siam Odyssey Thai Massage and Spa</h3>
-      <div class="social-links">
-        <a href="https://wa.me/995551155613" target="_blank" rel="noopener" class="social-btn">WhatsApp</a>
-        <a href="https://www.instagram.com/sutatineebuasay?dmpr=MXc5Nm4wZ3Y0eXVo" target="_blank" rel="noopener" class="social-btn">Instagram</a>
-        <a href="https://www.facebook.com/share/1GKzNBkHXx/" target="_blank" rel="noopener" class="social-btn">Facebook</a>
-        <a href="https://maps.app.goo.gl/jVqB7Z36daLLC9Uj9" target="_blank" rel="noopener" class="social-btn">Google Maps</a>
-      </div>
-      <p class="copyright">© 2026 Siam Odyssey Thai Massage and Spa · Ioseb Grishashvili St 35, Tbilisi</p>
-    </div>
-  </footer>
-
-  <a href="https://wa.me/995551155613" target="_blank" rel="noopener" class="floating-wa">
-    <span class="dot"></span>
-    <span data-i18n="floatingText">Any questions?</span>
-  </a>
-
-  <script>
-    const WHATSAPP_NUMBER = "995551155613";
-
-    const IMG_SPA_1 = "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80";
-    const IMG_SPA_2 = "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80";
-    const IMG_SPA_3 = "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80";
-    const IMG_SPA_4 = "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80";
-
-    const treatments = [
-      // Deep Sport
-      { id: "sport-30", cat: "Massage", dur: "30 min", price: 70, img: IMG_SPA_1, en: "Deep Sport Massage — 30 min", ka: "ღრმა სპორტული მასაჟი — 30 წთ" },
-      { id: "sport-60", cat: "Massage", dur: "60 min", price: 120, img: IMG_SPA_1, en: "Deep Sport Massage — 60 min", ka: "ღრმა სპორტული მასაჟი — 60 წთ" },
-      { id: "sport-90", cat: "Massage", dur: "90 min", price: 150, img: IMG_SPA_1, en: "Deep Sport Massage — 90 min", ka: "ღრმა სპორტული მასაჟი — 90 წთ" },
-      // Coconut Oil
-      { id: "coco-30", cat: "Massage", dur: "30 min", price: 70, img: IMG_SPA_2, en: "Coconut Oil Massage — 30 min", ka: "ქოქოსის ზეთის მასაჟი — 30 წთ" },
-      { id: "coco-60", cat: "Massage", dur: "60 min", price: 120, img: IMG_SPA_2, en: "Coconut Oil Massage — 60 min", ka: "ქოქოსის ზეთის მასაჟი — 60 წთ" },
-      { id: "coco-90", cat: "Massage", dur: "90 min", price: 150, img: IMG_SPA_2, en: "Coconut Oil Massage — 90 min", ka: "ქოქოსის ზეთის მასაჟი — 90 წთ" },
-      // Hot Oil
-      { id: "hot-60", cat: "Massage", dur: "60 min", price: 120, img: IMG_SPA_3, en: "Hot Oil Massage — 60 min", ka: "ცხელი ზეთის მასაჟი — 60 წთ" },
-      { id: "hot-90", cat: "Massage", dur: "90 min", price: 150, img: IMG_SPA_3, en: "Hot Oil Massage — 90 min", ka: "ცხელი ზეთის მასაჟი — 90 წთ" },
-      // Aromatherapy
-      { id: "aroma-30", cat: "Massage", dur: "30 min", price: 70, img: IMG_SPA_4, en: "Aromatherapy Massage — 30 min", ka: "არომათერაპიული მასაჟი — 30 წთ" },
-      { id: "aroma-60", cat: "Massage", dur: "60 min", price: 120, img: IMG_SPA_4, en: "Aromatherapy Massage — 60 min", ka: "არომათერაპიული მასაჟი — 60 წთ" },
-      { id: "aroma-90", cat: "Massage", dur: "90 min", price: 150, img: IMG_SPA_4, en: "Aromatherapy Massage — 90 min", ka: "არომათერაპიული მასაჟი — 90 წთ" },
-      // Oil Massage
-      { id: "oil-30", cat: "Massage", dur: "30 min", price: 60, img: IMG_SPA_2, en: "Oil Massage — 30 min", ka: "ზეთის მასაჟი — 30 წთ" },
-      { id: "oil-60", cat: "Massage", dur: "60 min", price: 90, img: IMG_SPA_2, en: "Oil Massage — 60 min", ka: "ზეთის მასაჟი — 60 წთ" },
-      { id: "oil-90", cat: "Massage", dur: "90 min", price: 120, img: IMG_SPA_2, en: "Oil Massage — 90 min", ka: "ზეთის მასაჟი — 90 წთ" },
-      // Thai Royal
-      { id: "royal-30", cat: "Massage", dur: "30 min", price: 60, img: IMG_SPA_3, en: "Thai Royal Massage — 30 min", ka: "სამეფო ტაი მასაჟი — 30 წთ" },
-      { id: "royal-60", cat: "Massage", dur: "60 min", price: 90, img: IMG_SPA_3, en: "Thai Royal Massage — 60 min", ka: "სამეფო ტაი მასაჟი — 60 წთ" },
-      { id: "royal-90", cat: "Massage", dur: "90 min", price: 120, img: IMG_SPA_3, en: "Thai Royal Massage — 90 min", ka: "სამეფო ტაი მასაჟი — 90 წთ" },
-      // Thai Massage
-      { id: "thai-30", cat: "Massage", dur: "30 min", price: 60, img: IMG_SPA_1, en: "Thai Massage — 30 min", ka: "ტაი მასაჟი — 30 წთ" },
-      { id: "thai-60", cat: "Massage", dur: "60 min", price: 90, img: IMG_SPA_1, en: "Thai Massage — 60 min", ka: "ტაი მასაჟი — 60 წთ" },
-      { id: "thai-90", cat: "Massage", dur: "90 min", price: 120, img: IMG_SPA_1, en: "Thai Massage — 90 min", ka: "ტაი მასაჟი — 90 წთ" },
-      // Back & Shoulders
-      { id: "back-30", cat: "Massage", dur: "30 min", price: 60, img: IMG_SPA_4, en: "Back and Shoulders — 30 min", ka: "ზურგის და მხრების მასაჟი — 30 წთ" },
-      { id: "back-60", cat: "Massage", dur: "60 min", price: 90, img: IMG_SPA_4, en: "Back and Shoulders — 60 min", ka: "ზურგის და მხრების მასაჟი — 60 წთ" },
-      { id: "back-90", cat: "Massage", dur: "90 min", price: 120, img: IMG_SPA_4, en: "Back and Shoulders — 90 min", ka: "ზურგის და მხრების მასაჟი — 90 წთ" },
-      // Foot Massage
-      { id: "foot-30", cat: "Massage", dur: "30 min", price: 60, img: IMG_SPA_2, en: "Foot Massage — 30 min", ka: "ფეხის მასაჟი — 30 წთ" },
-      { id: "foot-60", cat: "Massage", dur: "60 min", price: 90, img: IMG_SPA_2, en: "Foot Massage — 60 min", ka: "ფეხის მასაჟი — 60 წთ" },
-      { id: "foot-90", cat: "Massage", dur: "90 min", price: 120, img: IMG_SPA_2, en: "Foot Massage — 90 min", ka: "ფეხის მასაჟი — 90 წთ" },
-      // Body Scrub + Aroma
-      { id: "scrub-90", cat: "Body Scrub", dur: "90 min", price: 170, img: IMG_SPA_3, en: "Body Scrub + Aroma — 90 min", ka: "ბოდი სკრაბი + არომატი — 90 წთ" },
-      // Hotel Service
-      { id: "hotel-60", cat: "Hotel Service", dur: "60 min", price: 200, img: IMG_SPA_4, en: "Hotel Service — 1 Hour", ka: "სასტუმროს სერვისი — 1 საათი" }
-    ];
-
-    const i18n = {
-      en: {
-        badge: "Book in 10 seconds — smart booking page",
-        tagline: "Relax · Restore · Rebalance — Tbilisi",
-        heroAddress: "Ioseb Grishashvili St 35, 0105 Tbilisi, Georgia · Open daily · 11:00 AM — 12:00 AM",
-        btnBook: "Book an appointment",
-        btnCall: "Call · +995551155613",
-        btnDirections: "Directions",
-        treatmentsTitle: "Treatments & prices",
-        treatmentsSub: "Tap a card to add it to your selection, then book below — your total is shown before you confirm.",
-        bookingTitle: "Complete your booking",
-        lblDate: "Date",
-        lblTime: "Preferred Time",
-        lblName: "Your Name",
-        lblPhone: "Phone / WhatsApp",
-        btnConfirm: "Send Booking via WhatsApp",
-        mapTitle: "Find Us",
-        floatingText: "Any questions?",
-        add: "Add",
-        added: "Added ✓",
-        emptyCart: "No treatments selected yet. Tap 'Add' on any card above.",
-        total: "Total",
-        descSuffix: "at Siam Odyssey Thai Massage and Spa, Tbilisi."
-      },
-      ka: {
-        badge: "დაჯავშნე 10 წამში — მარტივი ჯავშანი",
-        tagline: "განტვირთვა · აღდგენა · ბალანსი — თბილისი",
-        heroAddress: "იოსებ გრიშაშვილის ქ. 35, 0105 თბილისი · ყოველდღე · 11:00 — 00:00",
-        btnBook: "ვიზიტის დაჯავშნა",
-        btnCall: "დარეკვა · +995551155613",
-        btnDirections: "მისამართი",
-        treatmentsTitle: "პროცედურები და ფასები",
-        treatmentsSub: "დააჭირე ბარათს ასარჩევად, შემდეგ დაჯავშნე ქვემოთ — ჯამური ფასი ავტომატურად გამოჩნდება.",
-        bookingTitle: "ჯავშნის დასრულება",
-        lblDate: "თარიღი",
-        lblTime: "სასურველი დრო",
-        lblName: "თქვენი სახელი",
-        lblPhone: "ტელეფონი / WhatsApp",
-        btnConfirm: "ჯავშნის გაგზავნა WhatsApp-ში",
-        mapTitle: "ჩვენი ლოკაცია",
-        floatingText: "გაქვთ კითხვა?",
-        add: "არჩევა",
-        added: "არჩეულია ✓",
-        emptyCart: "პროცედურა ჯერ არ არის არჩეული. დააჭირე 'არჩევა'-ს ზემოთ.",
-        total: "ჯამი",
-        descSuffix: "— Siam Odyssey Thai Massage and Spa, თბილისი."
-      }
-    };
-
-    let currentLang = "en";
-    let currentCat = "All";
-    let selectedIds = [];
-
-    function renderFilters() {
-      const cats = ["All", "Massage", "Body Scrub", "Hotel Service"];
-      const bar = document.getElementById("filter-bar");
-      bar.innerHTML = "";
-      cats.forEach(cat => {
-        const count = cat === "All" ? treatments.length : treatments.filter(t => t.cat === cat).length;
-        const btn = document.createElement("button");
-        btn.className = "filter-pill" + (currentCat === cat ? " active" : "");
-        btn.innerHTML = `${cat} <span class="count">${count}</span>`;
-        btn.onclick = () => {
-          currentCat = cat;
-          renderFilters();
-          renderCards();
-        };
-        bar.appendChild(btn);
-      });
-    }
-
-    function renderCards() {
-      const grid = document.getElementById("cards-grid");
-      grid.innerHTML = "";
-      const list = currentCat === "All" ? treatments : treatments.filter(t => t.cat === currentCat);
-
-      list.forEach(item => {
-        const isSel = selectedIds.includes(item.id);
-        const card = document.createElement("div");
-        card.className = "t-card" + (isSel ? " selected" : "");
-        const title = item[currentLang];
-        const btnTxt = isSel ? i18n[currentLang].added : i18n[currentLang].add;
-
-        card.innerHTML = `
-          <div class="t-img-wrap">
-            <img src="${item.img}" alt="${title}" loading="lazy" />
-            <span class="cat-badge">${item.cat}</span>
-            <span class="dur-badge">◷ ${item.dur}</span>
-          </div>
-          <div class="t-body">
-            <h3 class="t-title serif">${title}</h3>
-            <p class="t-desc">${title} ${i18n[currentLang].descSuffix}</p>
-            <div class="t-footer">
-              <span class="t-price">GEL ${item.price}</span>
-              <button type="button" class="add-btn" onclick="toggleSelect('${item.id}')">${btnTxt}</button>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function toggleSelect(id) {
-      if (selectedIds.includes(id)) {
-        selectedIds = selectedIds.filter(x => x !== id);
-      } else {
-        selectedIds.push(id);
-      }
-      renderCards();
-      renderSummary();
-    }
-
-    function renderSummary() {
-      const box = document.getElementById("selected-summary");
-      if (selectedIds.length === 0) {
-        box.innerHTML = `<p style="color:#d2c8dc;font-size:0.9rem;text-align:center;">${i18n[currentLang].emptyCart}</p>`;
-        return;
-      }
-      let total = 0;
-      let html = "";
-      selectedIds.forEach(id => {
-        const t = treatments.find(x => x.id === id);
-        total += t.price;
-        html += `
-          <div class="summary-item">
-            <span>${t[currentLang]}</span>
-            <span><strong>GEL ${t.price}</strong><button type="button" class="summary-remove" onclick="toggleSelect('${t.id}')">✕</button></span>
-          </div>
-        `;
-      });
-      html += `<div class="summary-total"><span>${i18n[currentLang].total}</span><span>GEL ${total}</span></div>`;
-      box.innerHTML = html;
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-      document.getElementById("btn-ka").classList.toggle("active", lang === "ka");
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        if (i18n[lang][k]) el.textContent = i18n[lang][k];
-      });
-      renderFilters();
-      renderCards();
-      renderSummary();
-    }
-
-    function sendToWhatsApp(e) {
-      e.preventDefault();
-      if (selectedIds.length === 0) {
-        alert(i18n[currentLang].emptyCart);
-        document.getElementById("treatments").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-      let total = 0;
-      const itemsText = selectedIds.map(id => {
-        const t = treatments.find(x => x.id === id);
-        total += t.price;
-        return `• ${t.en} (GEL ${t.price})`;
-      }).join("%0A");
-
-      const date = document.getElementById("book-date").value;
-      const time = document.getElementById("book-time").value;
-      const name = document.getElementById("book-name").value;
-      const phone = document.getElementById("book-phone").value;
-
-      const msg =
-        `Hello! Booking request for Siam Odyssey:%0A` +
-        `${itemsText}%0A` +
-        `Total: GEL ${total}%0A` +
-        `Date: ${date} | Time: ${time}%0A` +
-        `Name: ${name} | Phone: ${phone}`;
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-    }
-
-    document.getElementById("book-date").value = new Date().toISOString().split("T")[0];
-    setLanguage("en");
-  </script>
-</body>
-</html>
